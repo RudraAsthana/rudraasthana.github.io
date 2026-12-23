@@ -1,0 +1,69 @@
+---
+layout: default
+title: Works
+permalink: /works/
+---
+
+<header class="page-intro">
+  <h1>Works</h1>
+  <p>Designs, typeset documents, terminal scripts, and videos with production notes.</p>
+
+  {% assign categories = site.works | map: "category" | uniq | compact %}
+  {% if categories.size > 1 %}
+  <div class="catalog-filters" role="group" aria-label="Filter works">
+    <button class="filter-btn active" data-filter="all">All ({{ site.works.size }})</button>
+    {% for cat in categories %}
+    <button class="filter-btn" data-filter="{{ cat | slugify }}">{{ cat }}</button>
+    {% endfor %}
+  </div>
+  {% endif %}
+</header>
+
+<div class="contact-sheet">
+  {% assign sorted_works = site.works | sort: "date" | reverse %}
+  {% for work in sorted_works %}
+  <article class="sheet-cell" data-category="{{ work.category | slugify }}">
+    <a href="{{ work.url | relative_url }}" class="sheet-thumb-link">
+      {% if work.thumbnail %}
+      <div class="plate-frame sheet-aspect">
+        <img src="{{ work.thumbnail | relative_url }}" alt="{{ work.title }}" loading="lazy" />
+        <div class="plate-halftone" aria-hidden="true"></div>
+      </div>
+      {% else %}
+      <div class="sheet-text-plate sheet-aspect">
+        <span class="mono">{{ work.stack | default: work.category }}</span>
+      </div>
+      {% endif %}
+    </a>
+
+    <div class="sheet-meta">
+      <span class="mono">{{ work.category }}</span>
+      <span class="mono">{{ work.date | date: "%Y" }}</span>
+    </div>
+
+    <h2 class="sheet-title">
+      <a href="{{ work.url | relative_url }}">{{ work.title }}</a>
+    </h2>
+
+    {% if work.stack %}
+      <p class="sheet-spec mono">{{ work.stack }}</p>
+    {% endif %}
+  </article>
+  {% else %}
+  <p class="ledger-empty">No works added yet.</p>
+  {% endfor %}
+</div>
+
+<script>
+  document.querySelectorAll(".filter-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      const filter = btn.dataset.filter;
+      document.querySelectorAll(".sheet-cell").forEach((cell) => {
+        cell.style.display =
+          filter === "all" || cell.dataset.category === filter ? "flex" : "none";
+      });
+    });
+  });
+</script>

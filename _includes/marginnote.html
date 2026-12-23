@@ -1,0 +1,7 @@
+<span class="marginnote-wrapper">
+  <label for="mn-{{ include.id }}" class="margin-toggle" aria-label="Toggle margin note">[{{ include.id }}]</label>
+  <input type="checkbox" id="mn-{{ include.id }}" class="margin-toggle-input" />
+  <span class="marginnote">
+    <span class="mn-num">[{{ include.id }}]</span> {{ include.text | markdownify | remove: '<p>' | remove: '</p>' }}
+  </span>
+</span>
