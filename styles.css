@@ -1312,3 +1312,9 @@ a.ruled-row:hover .ledger-book-title {
     grid-template-columns: 1fr;
   }
 }
+
+/* Fix word rivers inside narrow mini-card excerpts */
+.ledger-excerpt {
+  text-align: left;
+  hyphens: none;
+}
