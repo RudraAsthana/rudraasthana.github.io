@@ -1,0 +1,17 @@
+<figure class="plate-figure">
+  <div class="plate-frame">
+    <img
+      src="{{ include.src | relative_url }}"
+      alt="{{ include.caption | escape }}"
+      loading="lazy"
+    />
+    <div class="plate-halftone" aria-hidden="true"></div>
+  </div>
+  <figcaption class="plate-caption">
+    <span class="plate-fig-num">{{ include.fig | default: "FIG." }}</span>
+    <span>{{ include.caption }}</span>
+    {% if include.tech %}
+      <span class="plate-tech">[{{ include.tech }}]</span>
+    {% endif %}
+  </figcaption>
+</figure>

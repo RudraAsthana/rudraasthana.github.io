@@ -1,0 +1,41 @@
+---
+layout: default
+title: Reading
+permalink: /reading/
+---
+
+<header class="page-intro">
+  <h1>Reading</h1>
+  <p>Books, primary texts, and essays read and annotated.</p>
+</header>
+
+<div class="ledger-table-wrap">
+  <table class="reading-table">
+    <thead>
+      <tr>
+        <th>Year</th>
+        <th>Work</th>
+        <th>Author</th>
+        <th>Field</th>
+        <th>Note</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in site.data.reading %}
+      <tr>
+        <td class="mono">{{ item.year }}</td>
+        <td class="reading-work">
+          {% if item.link %}
+            <a href="{{ item.link | relative_url }}">{{ item.title }}</a>
+          {% else %}
+            {{ item.title }}
+          {% endif %}
+        </td>
+        <td>{{ item.author }}</td>
+        <td class="reading-field">{{ item.category }}</td>
+        <td class="reading-note">{{ item.note }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

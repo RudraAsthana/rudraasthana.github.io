@@ -1,3 +1,31 @@
+title: "The Rudra Asthana Press"
+tagline: "Essays, Typeset Monographs, & Design Specimens"
+author: "Rudra Asthana"
+location: "Lucknow, India"
+url: "https://rudraasthana.github.io"
+
 theme: null
 future: true
 timezone: Asia/Kolkata
+
+collections:
+  works:
+    output: true
+    permalink: /works/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+  - scope:
+      path: ""
+      type: "works"
+    values:
+      layout: "work"
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  footnote_backlink: "&#8617;&#xfe0e;"

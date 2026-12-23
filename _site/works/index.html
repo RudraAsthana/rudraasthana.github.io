@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Works - Rudra Asthana
+    </title>
+
+    <link rel="me" href="https://mastodon.social/@rudraasthana" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      const theme =
+        localStorage.getItem("theme") ||
+        (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    </script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a href="/" class="site-title">Rudra Asthana</a>
+
+        <nav class="site-nav" aria-label="Primary Navigation">
+          <a href="/" >Index</a>
+          <a href="/works/" class="active">Works</a>
+          <a href="/reading/" >Reading</a>
+          <a href="/#typeset">Typeset</a>
+          <a href="/#guides">Guides</a>
+          <a href="/#writing">Writing</a>
+        </nav>
+
+        <button onclick="toggleTheme()" class="theme-toggle" aria-label="Toggle theme">
+          <i data-lucide="sun" class="sun-icon"></i>
+          <i data-lucide="moon" class="moon-icon"></i>
+        </button>
+      </header>
+
+      <main class="site-main">
+        <header class="page-intro">
+  <h1>Works</h1>
+  <p>Designs, typeset documents, terminal scripts, and videos with production notes.</p>
+
+  
+  
+</header>
+
+<div class="contact-sheet">
+  
+  
+  <article class="sheet-cell" data-category="web-editorial">
+    <a href="/works/01-sample-specimen/" class="sheet-thumb-link">
+      
+      <div class="sheet-text-plate sheet-aspect">
+        <span class="mono">Web & Editorial</span>
+      </div>
+      
+    </a>
+
+    <div class="sheet-meta">
+      <span class="mono">Web & Editorial</span>
+      <span class="mono">2026</span>
+    </div>
+
+    <h2 class="sheet-title">
+      <a href="/works/01-sample-specimen/">The Broadsheet Redesign</a>
+    </h2>
+
+    
+  </article>
+  
+</div>
+
+<script>
+  document.querySelectorAll(".filter-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      const filter = btn.dataset.filter;
+      document.querySelectorAll(".sheet-cell").forEach((cell) => {
+        cell.style.display =
+          filter === "all" || cell.dataset.category === filter ? "flex" : "none";
+      });
+    });
+  });
+</script>
+      </main>
+
+      <footer class="site-footer">
+        <span>Lucknow, India</span>
+        <span class="footer-licenses">
+          Code: <a href="https://www.gnu.org/licenses/gpl-3.0" target="_blank" rel="noopener noreferrer">GPLv3</a>
+          /
+          Content: <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a>
+        </span>
+      </footer>
+    </div>
+
+    <script>
+      lucide.createIcons();
+      function toggleTheme() {
+        const current = document.documentElement.getAttribute("data-theme");
+        const next = current === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("theme", next);
+      }
+    </script>
+  </body>
+</html>

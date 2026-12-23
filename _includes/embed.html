@@ -1,0 +1,46 @@
+<figure class="media-figure">
+  {% if include.type == "figma" %}
+    <div class="embed-frame embed-figma">
+      <iframe
+        src="https://www.figma.com/embed?embed_host=share&url={{ include.url | url_encode }}"
+        allowfullscreen
+        loading="lazy"
+        title="{{ include.caption | default: 'Figma design' | escape }}"
+      ></iframe>
+    </div>
+
+  {% elsif include.type == "video" %}
+    <div class="embed-frame embed-video">
+      <video controls preload="metadata" {% if include.poster %}poster="{{ include.poster | relative_url }}"{% endif %}>
+        <source src="{{ include.url }}" type="video/mp4" />
+      </video>
+    </div>
+
+  {% elsif include.type == "youtube" %}
+    <div class="embed-frame embed-video">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/{{ include.id }}?rel=0&modestbranding=1"
+        allowfullscreen
+        loading="lazy"
+        title="{{ include.caption | default: 'Video' | escape }}"
+      ></iframe>
+    </div>
+
+  {% elsif include.type == "terminal" %}
+    <div class="terminal-frame">
+      <div class="terminal-bar">
+        <span class="mono">{{ include.cmd | default: "script.sh" }}</span>
+        {% if include.lang %}<span class="mono">{{ include.lang }}</span>{% endif %}
+      </div>
+      <pre><code>{{ include.output | strip }}</code></pre>
+    </div>
+  {% endif %}
+
+  {% if include.caption %}
+    <figcaption class="media-caption">
+      {% if include.fig %}<span class="media-fig">{{ include.fig }}</span>{% endif %}
+      <span>{{ include.caption }}</span>
+      {% if include.tech %}<span class="media-tech">[{{ include.tech }}]</span>{% endif %}
+    </figcaption>
+  {% endif %}
+</figure>

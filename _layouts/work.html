@@ -1,0 +1,48 @@
+---
+layout: default
+---
+
+<article class="tufte-article">
+  <header class="article-header">
+    <div class="article-meta">
+      <span>{{ page.category }}</span>
+      <span>{{ page.date | date: "%B %Y" }}</span>
+      {% if page.stack %}<span>{{ page.stack }}</span>{% endif %}
+    </div>
+    <h1>{{ page.title }}</h1>
+    {% if page.subtitle %}<p class="article-subtitle">{{ page.subtitle }}</p>{% endif %}
+
+    {% if page.specs or page.repo_url or page.pdf_file or page.figma_url %}
+    <div class="spec-strip">
+      {% for item in page.specs %}
+      <div class="spec-cell">
+        <span class="spec-label">{{ item.label }}</span>
+        <span class="spec-value">{{ item.value }}</span>
+      </div>
+      {% endfor %}
+      {% if page.repo_url %}
+      <div class="spec-cell">
+        <span class="spec-label">Source</span>
+        <a href="{{ page.repo_url }}" target="_blank" rel="noopener" class="spec-value">GitHub &rarr;</a>
+      </div>
+      {% endif %}
+      {% if page.pdf_file %}
+      <div class="spec-cell">
+        <span class="spec-label">Document</span>
+        <a href="{{ page.pdf_file | relative_url }}" download class="spec-value">Download PDF &rarr;</a>
+      </div>
+      {% endif %}
+      {% if page.figma_url %}
+      <div class="spec-cell">
+        <span class="spec-label">Design File</span>
+        <a href="{{ page.figma_url }}" target="_blank" rel="noopener" class="spec-value">Open in Figma &rarr;</a>
+      </div>
+      {% endif %}
+    </div>
+    {% endif %}
+  </header>
+
+  <div class="tufte-body">
+    {{ content }}
+  </div>
+</article>
