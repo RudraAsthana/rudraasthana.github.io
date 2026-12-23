@@ -25,7 +25,7 @@ permalink: /works/
   <article class="card" data-category="{{ work.category | slugify }}">
     <a href="{{ work.url | relative_url }}" class="card-thumb-link">
       {% if work.thumbnail %}
-      <div class="card-thumb">
+      <div class="card-thumb{% if work.format == 'a4' %} format-a4{% elsif work.format == 'square' %} format-square{% endif %}">
         <img src="{{ work.thumbnail | relative_url }}" alt="{{ work.title }}" loading="lazy" />
       </div>
       {% else %}
