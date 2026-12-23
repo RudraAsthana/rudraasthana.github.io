@@ -4,39 +4,37 @@ title: Rudra Asthana
 ---
 
 <div class="frontpage-grid">
-  <!-- COLUMN 1: WRITING & INQUIRY -->
   <aside class="fp-column fp-column-left">
     <section id="writing" class="fp-section">
       <h2 class="column-kicker">Writing &amp; Inquiry</h2>
-      <ul class="ledger-list">
-        {% for post in site.categories.blog limit:8 %}
-        <li class="ledger-item">
+      <div class="ruled-list">
+        {% for post in site.categories.blog limit:6 %}
+        <a href="{{ post.url | relative_url }}" class="ruled-row">
           <span class="ledger-date">{{ post.date | date: "%Y-%m-%d" }}</span>
-          <a href="{{ post.url | relative_url }}" class="ledger-title">{{ post.title }}</a>
+          <span class="ledger-title">{{ post.title }}</span>
           {% if post.subtitle %}<p class="ledger-excerpt">{{ post.subtitle }}</p>{% endif %}
-        </li>
+        </a>
         {% else %}
-        <li class="ledger-empty">No essays published yet.</li>
+        <p class="ledger-empty">No essays published yet.</p>
         {% endfor %}
-      </ul>
+      </div>
     </section>
 
     <section id="guides" class="fp-section">
       <h2 class="column-kicker">Guides &amp; Notes</h2>
-      <ul class="ledger-list">
-        {% for post in site.categories.guide limit:6 %}
-        <li class="ledger-item">
+      <div class="ruled-list">
+        {% for post in site.categories.guide limit:5 %}
+        <a href="{{ post.url | relative_url }}" class="ruled-row">
           <span class="ledger-date">{{ post.date | date: "%Y-%m-%d" }}</span>
-          <a href="{{ post.url | relative_url }}" class="ledger-title">{{ post.title }}</a>
-        </li>
+          <span class="ledger-title">{{ post.title }}</span>
+        </a>
         {% else %}
-        <li class="ledger-empty">No guides published yet.</li>
+        <p class="ledger-empty">No guides published yet.</p>
         {% endfor %}
-      </ul>
+      </div>
     </section>
   </aside>
 
-  <!-- COLUMN 2: SELECTED WORKS & BIO -->
   <section class="fp-column fp-column-center">
     <section class="fp-section">
       <div class="kicker-with-link">
@@ -49,28 +47,30 @@ title: Rudra Asthana
         {% assign featured_works = site.works | sort: "date" | reverse %}
       {% endif %}
 
-      <div class="featured-works-stack">
-        {% for work in featured_works limit:3 %}
-        <article class="featured-work-row">
-          {% if work.thumbnail %}
-          <a href="{{ work.url | relative_url }}" class="featured-thumb-link">
-            <div class="plate-frame">
+      <div class="card-grid card-grid-home card-numbered">
+        {% for work in featured_works limit:4 %}
+        <article class="card">
+          <a href="{{ work.url | relative_url }}" class="card-thumb-link">
+            {% if work.thumbnail %}
+            <div class="card-thumb{% if work.format == 'a4' %} format-a4{% elsif work.format == 'square' %} format-square{% endif %}">
               <img src="{{ work.thumbnail | relative_url }}" alt="{{ work.title }}" loading="lazy" />
-              <div class="plate-halftone" aria-hidden="true"></div>
             </div>
+            {% else %}
+            <div class="card-text-plate">
+              <span>{{ work.stack | default: work.category }}</span>
+            </div>
+            {% endif %}
           </a>
-          {% endif %}
-          <div class="featured-work-body">
-            <div class="work-meta-line">
-              <span>{{ work.category }}</span>
-              <span>{{ work.date | date: "%Y" }}</span>
-              {% if work.stack %}<span>{{ work.stack }}</span>{% endif %}
-            </div>
-            <h3 class="featured-work-title">
-              <a href="{{ work.url | relative_url }}">{{ work.title }}</a>
-            </h3>
-            <p class="featured-work-desc">{{ work.summary | default: work.subtitle }}</p>
+          <div class="card-meta">
+            <span>{{ work.category }}</span>
+            <span class="card-meta-right">{{ work.date | date: "%Y" }}</span>
           </div>
+          <h3 class="card-title">
+            <a href="{{ work.url | relative_url }}">{{ work.title }}</a>
+          </h3>
+          {% if work.summary or work.subtitle %}
+            <p class="card-desc">{{ work.summary | default: work.subtitle | truncatewords: 18 }}</p>
+          {% endif %}
         </article>
         {% else %}
         <p class="ledger-empty">Works are being cataloged.</p>
@@ -95,46 +95,55 @@ title: Rudra Asthana
     </section>
   </section>
 
-  <!-- COLUMN 3: TYPESETTING, READING LEDGER & LINKS -->
   <aside class="fp-column fp-column-right">
     <section id="typeset" class="fp-section">
       <h2 class="column-kicker">Typeset Documents</h2>
-      <ul class="ledger-list">
-        {% for post in site.categories.typeset limit:6 %}
-        <li class="ledger-item">
+      <div class="ruled-list">
+        {% for post in site.categories.typeset limit:5 %}
+        <a href="{{ post.url | relative_url }}" class="ruled-row">
           <span class="ledger-date">{{ post.date | date: "%Y-%m-%d" }}</span>
-          <a href="{{ post.url | relative_url }}" class="ledger-title">{{ post.title }}</a>
-        </li>
+          <span class="ledger-title">{{ post.title }}</span>
+        </a>
         {% else %}
-        <li class="ledger-empty">No documents uploaded yet.</li>
+        <p class="ledger-empty">No documents uploaded yet.</p>
         {% endfor %}
-      </ul>
+      </div>
     </section>
 
     <section class="fp-section">
       <div class="kicker-with-link">
         <h2 class="column-kicker">Reading Ledger</h2>
-        <a href="{{ '/reading/' | relative_url }}" class="kicker-link">Full Index ({{ site.data.reading.size }}) &rarr;</a>
+        <a href="{{ '/reading/' | relative_url }}" class="kicker-link">All ({{ site.books.size }}) &rarr;</a>
       </div>
-      <ul class="ledger-list">
-        {% for book in site.data.reading limit:4 %}
-        <li class="ledger-item">
-          <span class="ledger-date">{{ book.year }} · {{ book.author }}</span>
-          <span class="ledger-book-title">{{ book.title }}</span>
-        </li>
+      <div class="ruled-list">
+        {% assign recent_books = site.books | sort: "title" | sort: "year" | reverse %}
+        {% for book in recent_books limit:4 %}
+          {% assign related_posts = site.posts | where_exp: "post", "post.book == book.slug or post.books contains book.slug" %}
+          {% assign body_text = book.content | strip_html | strip %}
+          {% if body_text != "" or book.links.size > 0 or related_posts.size > 0 %}
+            <a href="{{ book.url | relative_url }}" class="ruled-row">
+              <span class="ledger-date">{{ book.year }} / {{ book.author }}</span>
+              <span class="ledger-book-title">{{ book.title }}</span>
+            </a>
+          {% else %}
+            <div class="ruled-row">
+              <span class="ledger-date">{{ book.year }} / {{ book.author }}</span>
+              <span class="ledger-book-title">{{ book.title }}</span>
+            </div>
+          {% endif %}
         {% endfor %}
-      </ul>
+      </div>
     </section>
 
-    <section class="fp-section directory-box">
+    <section class="fp-section">
       <h2 class="column-kicker">Links</h2>
-      <ul class="social-links">
-        <li><a href="https://github.com/RudraAsthana" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/rudraasthana" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href="https://mastodon.social/@rudraasthana" target="_blank" rel="me noopener">Mastodon</a></li>
-        <li><a href="https://rudraasthana.substack.com" target="_blank" rel="noopener">Substack</a></li>
-        <li><a href="gemini://rudraasthana.gemcities.com">Gemini Capsule</a></li>
-      </ul>
+      <div class="links-grid">
+        <a href="https://github.com/RudraAsthana" target="_blank" rel="noopener" class="link-chip">GitHub</a>
+        <a href="https://www.linkedin.com/in/rudraasthana" target="_blank" rel="noopener" class="link-chip">LinkedIn</a>
+        <a href="https://mastodon.social/@rudraasthana" target="_blank" rel="me noopener" class="link-chip">Mastodon</a>
+        <a href="https://rudraasthana.substack.com" target="_blank" rel="noopener" class="link-chip">Substack</a>
+        <a href="gemini://rudraasthana.gemcities.com" class="link-chip">Gemini</a>
+      </div>
     </section>
   </aside>
 </div>

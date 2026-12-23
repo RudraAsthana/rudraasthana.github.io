@@ -1,0 +1,87 @@
+---
+layout: default
+---
+
+<article class="tufte-article">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ '/' | relative_url }}">Index</a>
+    <span>/</span>
+    <a href="{{ '/reading/' | relative_url }}">Reading</a>
+    <span>/</span>
+    <span>{{ page.title }}</span>
+  </nav>
+
+  <header class="article-header">
+    <div class="article-meta">
+      <span>{{ page.year }}</span>
+      {% if page.category %}<span>{{ page.category }}</span>{% endif %}
+      {% if page.status %}<span>{{ page.status }}</span>{% endif %}
+      {% if page.updated %}<span>Revised {{ page.updated | date: "%Y-%m-%d" }}</span>{% endif %}
+    </div>
+    <h1>{{ page.title }}</h1>
+    <p class="article-subtitle">{{ page.author }}</p>
+
+    {% if page.publisher or page.edition or page.finished %}
+    <div class="spec-strip">
+      {% if page.publisher %}
+      <div class="spec-cell">
+        <span class="spec-label">Publisher</span>
+        <span class="spec-value">{{ page.publisher }}</span>
+      </div>
+      {% endif %}
+      {% if page.edition %}
+      <div class="spec-cell">
+        <span class="spec-label">Edition</span>
+        <span class="spec-value">{{ page.edition }}</span>
+      </div>
+      {% endif %}
+      {% if page.finished %}
+      <div class="spec-cell">
+        <span class="spec-label">Read</span>
+        <span class="spec-value">{{ page.finished }}</span>
+      </div>
+      {% endif %}
+    </div>
+    {% endif %}
+  </header>
+
+  {% assign related_posts = site.posts | where_exp: "post", "post.book == page.slug or post.books contains page.slug" %}
+  {% if page.links.size > 0 or related_posts.size > 0 %}
+  <section class="book-links-section">
+    <h2 class="column-kicker">Writing &amp; Linked Material</h2>
+    <div class="card-grid card-grid-links">
+      {% for post in related_posts %}
+      <a href="{{ post.url | relative_url }}" class="mini-card">
+        <span class="ledger-date">[ESSAY] {{ post.date | date: "%Y-%m-%d" }}</span>
+        <span class="ledger-title">{{ post.title }}</span>
+      </a>
+      {% endfor %}
+
+      {% for item in page.links %}
+        {% assign is_external = false %}
+        {% if item.url contains '://' %}{% assign is_external = true %}{% endif %}
+        <a
+          href="{% if is_external %}{{ item.url }}{% else %}{{ item.url | relative_url }}{% endif %}"
+          class="mini-card"
+          {% if is_external %}target="_blank" rel="noopener noreferrer"{% endif %}
+        >
+          <span class="ledger-date">[{{ item.kind | default: "LINK" | upcase }}]{% if is_external %} &nearr;{% endif %}</span>
+          <span class="ledger-title">{{ item.label }}</span>
+          {% if item.note %}<p class="ledger-excerpt">{{ item.note }}</p>{% endif %}
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% assign stripped_body = content | strip_html | strip %}
+  {% if stripped_body != "" %}
+  <div class="tufte-body">
+    {{ content }}
+  </div>
+  {% elsif page.note %}
+  <div class="tufte-body">
+    <p>{{ page.note }}</p>
+  </div>
+  {% endif %}
+</article>

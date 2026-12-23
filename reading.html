@@ -7,35 +7,94 @@ permalink: /reading/
 <header class="page-intro">
   <h1>Reading</h1>
   <p>Books, primary texts, and essays read and annotated.</p>
+
+  {% assign fields = site.books | map: "category" | uniq | compact | sort %}
+  {% if fields.size > 1 %}
+  <div class="catalog-filters" role="group" aria-label="Filter reading by field">
+    <button class="filter-btn active" data-filter="all">All ({{ site.books.size }})</button>
+    {% for field in fields %}
+    <button class="filter-btn" data-filter="{{ field | slugify }}">{{ field }}</button>
+    {% endfor %}
+  </div>
+  {% endif %}
 </header>
 
-<div class="ledger-table-wrap">
-  <table class="reading-table">
-    <thead>
-      <tr>
-        <th>Year</th>
-        <th>Work</th>
-        <th>Author</th>
-        <th>Field</th>
-        <th>Note</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for item in site.data.reading %}
-      <tr>
-        <td class="mono">{{ item.year }}</td>
-        <td class="reading-work">
-          {% if item.link %}
-            <a href="{{ item.link | relative_url }}">{{ item.title }}</a>
-          {% else %}
-            {{ item.title }}
-          {% endif %}
-        </td>
-        <td>{{ item.author }}</td>
-        <td class="reading-field">{{ item.category }}</td>
-        <td class="reading-note">{{ item.note }}</td>
-      </tr>
+<div class="card-grid card-grid-reading card-numbered">
+  {% assign sorted_books = site.books | sort: "title" | sort: "year" | reverse %}
+  {% for book in sorted_books %}
+    {% assign related_posts = site.posts | where_exp: "post", "post.book == book.slug or post.books contains book.slug" %}
+    {% assign body_text = book.content | strip_html | strip %}
+    {% assign has_details = false %}
+    {% if body_text != "" or book.links.size > 0 or related_posts.size > 0 %}
+      {% assign has_details = true %}
+    {% endif %}
+
+  <article class="card" data-category="{{ book.category | slugify }}">
+    <div class="card-meta">
+      <span>{{ book.year }}</span>
+      <span class="card-meta-right">{{ book.category }}</span>
+    </div>
+
+    <h2 class="card-title">
+      {% if has_details %}
+        <a href="{{ book.url | relative_url }}">{{ book.title }}</a>
+      {% else %}
+        {{ book.title }}
+      {% endif %}
+    </h2>
+
+    <p class="card-author">{{ book.author }}</p>
+
+    {% if book.note %}
+      <p class="card-desc">{{ book.note }}</p>
+    {% endif %}
+
+    {% if related_posts.size > 0 or book.links.size > 0 %}
+    <ul class="card-links">
+      {% for post in related_posts limit:3 %}
+      <li>
+        <span class="link-kind">[ESSAY]</span>
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      </li>
       {% endfor %}
-    </tbody>
-  </table>
+      {% for item in book.links limit:3 %}
+        {% assign is_external = false %}
+        {% if item.url contains '://' %}{% assign is_external = true %}{% endif %}
+      <li>
+        <span class="link-kind">[{{ item.kind | default: "LINK" | upcase }}]</span>
+        <a
+          href="{% if is_external %}{{ item.url }}{% else %}{{ item.url | relative_url }}{% endif %}"
+          {% if is_external %}target="_blank" rel="noopener noreferrer"{% endif %}
+        >{{ item.label }}</a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    {% if has_details %}
+    <div class="card-footer-link">
+      {% assign total_refs = related_posts.size | plus: book.links.size %}
+      <a href="{{ book.url | relative_url }}">
+        Open page{% if total_refs > 0 %} ({{ total_refs }}){% endif %} &rarr;
+      </a>
+    </div>
+    {% endif %}
+  </article>
+  {% else %}
+  <p class="ledger-empty">No entries added yet.</p>
+  {% endfor %}
 </div>
+
+<script>
+  document.querySelectorAll(".filter-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      const filter = btn.dataset.filter;
+      document.querySelectorAll(".card-grid .card").forEach((card) => {
+        card.style.display =
+          filter === "all" || card.dataset.category === filter ? "flex" : "none";
+      });
+    });
+  });
+</script>

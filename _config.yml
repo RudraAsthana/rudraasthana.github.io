@@ -1,5 +1,5 @@
-title: "The Rudra Asthana Press"
-tagline: "Essays, Typeset Monographs, & Design Specimens"
+title: "Rudra Asthana"
+tagline: ""
 author: "Rudra Asthana"
 location: "Lucknow, India"
 url: "https://rudraasthana.github.io"
@@ -12,6 +12,9 @@ collections:
   works:
     output: true
     permalink: /works/:name/
+  books:
+    output: true
+    permalink: /reading/:name/
 
 defaults:
   - scope:
@@ -24,6 +27,11 @@ defaults:
       type: "works"
     values:
       layout: "work"
+  - scope:
+      path: ""
+      type: "books"
+    values:
+      layout: "book"
 
 markdown: kramdown
 kramdown:

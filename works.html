@@ -19,34 +19,37 @@ permalink: /works/
   {% endif %}
 </header>
 
-<div class="contact-sheet">
+<div class="card-grid card-numbered">
   {% assign sorted_works = site.works | sort: "date" | reverse %}
   {% for work in sorted_works %}
-  <article class="sheet-cell" data-category="{{ work.category | slugify }}">
-    <a href="{{ work.url | relative_url }}" class="sheet-thumb-link">
+  <article class="card" data-category="{{ work.category | slugify }}">
+    <a href="{{ work.url | relative_url }}" class="card-thumb-link">
       {% if work.thumbnail %}
-      <div class="plate-frame sheet-aspect">
+      <div class="card-thumb">
         <img src="{{ work.thumbnail | relative_url }}" alt="{{ work.title }}" loading="lazy" />
-        <div class="plate-halftone" aria-hidden="true"></div>
       </div>
       {% else %}
-      <div class="sheet-text-plate sheet-aspect">
-        <span class="mono">{{ work.stack | default: work.category }}</span>
+      <div class="card-text-plate">
+        <span>{{ work.stack | default: work.category }}</span>
       </div>
       {% endif %}
     </a>
 
-    <div class="sheet-meta">
-      <span class="mono">{{ work.category }}</span>
-      <span class="mono">{{ work.date | date: "%Y" }}</span>
+    <div class="card-meta">
+      <span>{{ work.category }}</span>
+      <span class="card-meta-right">{{ work.date | date: "%Y" }}</span>
     </div>
 
-    <h2 class="sheet-title">
+    <h2 class="card-title">
       <a href="{{ work.url | relative_url }}">{{ work.title }}</a>
     </h2>
 
+    {% if work.summary or work.subtitle %}
+      <p class="card-desc">{{ work.summary | default: work.subtitle | truncatewords: 20 }}</p>
+    {% endif %}
+
     {% if work.stack %}
-      <p class="sheet-spec mono">{{ work.stack }}</p>
+      <p class="card-spec">{{ work.stack }}</p>
     {% endif %}
   </article>
   {% else %}
@@ -60,9 +63,9 @@ permalink: /works/
       document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       const filter = btn.dataset.filter;
-      document.querySelectorAll(".sheet-cell").forEach((cell) => {
-        cell.style.display =
-          filter === "all" || cell.dataset.category === filter ? "flex" : "none";
+      document.querySelectorAll(".card-grid .card").forEach((card) => {
+        card.style.display =
+          filter === "all" || card.dataset.category === filter ? "flex" : "none";
       });
     });
   });
