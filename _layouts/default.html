@@ -24,14 +24,15 @@
       <header class="site-header">
         <a href="{{ '/' | relative_url }}" class="site-title">Rudra Asthana</a>
 
-        <nav class="site-nav" aria-label="Primary Navigation">
-          <a href="{{ '/' | relative_url }}" {% if page.url == '/' or page.url == '/index.html' %}class="active"{% endif %}>Index</a>
-          <a href="{{ '/works/' | relative_url }}" {% if page.url contains '/works' %}class="active"{% endif %}>Works</a>
-          <a href="{{ '/reading/' | relative_url }}" {% if page.url contains '/reading' %}class="active"{% endif %}>Reading</a>
-          <a href="{{ '/#typeset' | relative_url }}">Typeset</a>
-          <a href="{{ '/#guides' | relative_url }}">Guides</a>
-          <a href="{{ '/#writing' | relative_url }}">Writing</a>
-        </nav>
+        <nav class="site-nav" aria-label="Primary">
+        {% assign url_parts = page.url | split: '/' %}{% assign section = url_parts[1] %}
+        <a href="{{ '/' | relative_url }}"{% if page.url == '/' or section == 'index.html' %} class="active" aria-current="page"{% endif %}>Index</a>
+        <a href="{{ '/works/' | relative_url }}"{% if section == 'works' %} class="active" aria-current="page"{% endif %}>Works</a>
+        <a href="{{ '/reading/' | relative_url }}"{% if section == 'reading' %} class="active" aria-current="page"{% endif %}>Reading</a>
+        <a href="{{ '/typeset/' | relative_url }}"{% if section == 'typeset' or page.categories contains 'typeset' %} class="active" aria-current="page"{% endif %}>Typeset</a>
+        <a href="{{ '/guides/' | relative_url }}"{% if section == 'guides' or section == 'guide' or page.categories contains 'guide' %} class="active" aria-current="page"{% endif %}>Guides</a>
+        <a href="{{ '/writing/' | relative_url }}"{% if section == 'writing' or section == 'blog' or page.categories contains 'blog' %} class="active" aria-current="page"{% endif %}>Writing</a>
+      </nav>
 
         <button onclick="toggleTheme()" class="theme-toggle" aria-label="Toggle theme">
           <i data-lucide="sun" class="sun-icon"></i>
