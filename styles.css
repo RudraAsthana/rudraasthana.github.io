@@ -2346,3 +2346,230 @@ a.award-label:hover .award-label-cta {
     transform: translate(2px, 2px);
   }
 }
+/* ==========================================================================
+   13. MICRO-POLISH (SELECTION, READING BAR, COPY CHIPS, KEYCAPS & PRINT)
+   ========================================================================== */
+::selection {
+  background-color: var(--accent);
+  color: var(--ink-on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+kbd {
+  display: inline-block;
+  padding: 0.08rem 0.36rem;
+  font-family: var(--font-mono);
+  font-size: 0.74em;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  background-color: var(--surface);
+  border: 1.5px solid var(--border);
+  box-shadow: 2px 2px 0 0 var(--shadow);
+  vertical-align: 0.05em;
+}
+
+/* Razor-thin Signal Gold reading progress bar on articles */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background-color: var(--accent);
+  z-index: 1000;
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
+/* Click-to-copy heading anchors inside essays & guides */
+.tufte-body h2[id],
+.tufte-body h3[id] {
+  position: relative;
+}
+
+.heading-anchor {
+  margin-left: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.72em;
+  font-weight: 700;
+  color: var(--ink-muted);
+  text-decoration: none;
+  opacity: 0;
+  transition:
+    opacity 0.14s ease,
+    color 0.14s ease;
+}
+
+.tufte-body h2[id]:hover .heading-anchor,
+.tufte-body h3[id]:hover .heading-anchor,
+.heading-anchor:focus-visible,
+.heading-anchor.is-copied {
+  opacity: 1;
+}
+
+.heading-anchor:hover,
+.heading-anchor.is-copied {
+  color: var(--ink);
+  background-color: var(--accent);
+  padding: 0.04rem 0.28rem;
+  text-decoration: none;
+}
+
+/* Tactile Neo-Brutalist COPY button on code blocks */
+.code-block-wrap {
+  position: relative;
+}
+
+.code-copy-btn {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.55rem;
+  z-index: 2;
+  padding: 0.2rem 0.52rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  background-color: var(--surface);
+  border: 1.5px solid var(--border);
+  box-shadow: 2px 2px 0 0 var(--shadow);
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background-color 0.12s ease;
+}
+
+.code-copy-btn:hover,
+.code-copy-btn.is-copied {
+  background-color: var(--accent);
+  color: var(--ink-on-accent);
+  border-color: #141413;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 0 var(--shadow);
+}
+
+/* Quiet extruded Back-to-Top chip */
+.back-to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 90;
+  padding: 0.36rem 0.68rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  background-color: var(--surface);
+  border: 1.5px solid var(--border);
+  box-shadow: 3px 3px 0 0 var(--shadow);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease,
+    background-color 0.14s ease,
+    box-shadow 0.14s ease;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background-color: var(--accent);
+  color: var(--ink-on-accent);
+  border-color: #141413;
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 0 var(--shadow);
+}
+
+/* Subtle hotkey status toast (e.g. pressing [T] to toggle theme) */
+.polish-toast {
+  position: fixed;
+  left: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 95;
+  padding: 0.36rem 0.72rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  background-color: var(--accent);
+  color: var(--ink-on-accent);
+  border: 1.5px solid #141413;
+  box-shadow: 3px 3px 0 0 var(--shadow);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition:
+    opacity 0.16s ease,
+    transform 0.16s ease;
+}
+
+.polish-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Clean monograph printing for essays and guides */
+@media print {
+  header.site-header,
+  footer.site-footer,
+  .reading-progress,
+  .back-to-top,
+  .polish-toast,
+  .code-copy-btn,
+  .heading-anchor,
+  .breadcrumb {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #141413 !important;
+  }
+}
+
+/* PATCH-MARGINNOTE-CLEAR: push wide blocks below tall floating Tufte margin notes */
+.tufte-body > div,
+.tufte-body > section,
+.tufte-body > figure,
+.tufte-body > table,
+.tufte-body > hr,
+.tufte-body .process-split {
+  clear: both;
+}
+
+@media (min-width: 1050px) {
+  .tufte-body .marginnote,
+  .tufte-body .sidenote {
+    margin-bottom: 1.25rem;
+  }
+}
+
+/* PATCH-READING-UNIFORM-CARDS: uniform desktop card heights across rows and filters */
+@media (min-width: 641px) {
+  .card-grid {
+    grid-auto-rows: 1fr;
+    align-items: stretch;
+  }
+  .card-grid > .card {
+    min-height: 300px;
+    height: 100%;
+  }
+}
