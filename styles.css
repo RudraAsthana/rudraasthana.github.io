@@ -2272,3 +2272,77 @@ a.award-label:hover .award-label-cta {
 [data-theme="dark"] .award-media {
   background: none;
 }
+
+/* PATCH-GRID-STAGE-UNIFORM: uniform bottom-right in Grid & Stage; Story stays alternating */
+@media (min-width: 641px) {
+  /* Grid view: uniform bottom-right on every column */
+  .awards-wall.view-grid .award-specimen .award-label,
+  .awards-wall.view-grid .award-specimen.kind-certificate .award-label,
+  .awards-wall.view-grid .award-specimen .award-label.pos-bottom-right,
+  .awards-wall.view-grid .award-specimen .award-label.pos-bottom-left,
+  .awards-wall.view-grid .award-specimen .award-label.pos-bottom-center,
+  .awards-wall.view-grid .award-specimen .award-label.pos-top-right,
+  .awards-wall.view-grid .award-specimen.kind-certificate .award-label.pos-bottom-right,
+  .awards-wall.view-grid .award-specimen.kind-certificate .award-label.pos-bottom-left,
+  .awards-wall.view-grid .award-specimen.kind-certificate .award-label.pos-bottom-center,
+  .awards-wall.view-grid .award-specimen.kind-certificate .award-label.pos-top-right {
+    top: auto;
+    bottom: 0.9rem;
+    right: 0.65rem;
+    left: auto;
+  }
+
+  /* Stage view (3D objects): uniform Figma lower-right pedestal overhang */
+  .awards-wall.view-stage .award-specimen .award-label,
+  .awards-wall.view-stage .award-specimen .award-label.pos-bottom-right,
+  .awards-wall.view-stage .award-specimen .award-label.pos-bottom-left,
+  .awards-wall.view-stage .award-specimen .award-label.pos-bottom-center,
+  .awards-wall.view-stage .award-specimen .award-label.pos-top-right {
+    top: auto;
+    bottom: 8%;
+    left: 62%;
+    right: auto;
+  }
+
+  /* Stage view (flat certificates): uniform right-edge overhang */
+  .awards-wall.view-stage .award-specimen.kind-certificate .award-label,
+  .awards-wall.view-stage .award-specimen.kind-certificate .award-label.pos-bottom-right,
+  .awards-wall.view-stage .award-specimen.kind-certificate .award-label.pos-bottom-left,
+  .awards-wall.view-stage .award-specimen.kind-certificate .award-label.pos-bottom-center,
+  .awards-wall.view-stage .award-specimen.kind-certificate .award-label.pos-top-right {
+    top: auto;
+    bottom: 8%;
+    left: auto;
+    right: -2.25rem;
+  }
+
+  /* Reset center-tag transforms & preserve crisp hover/click lift in Grid and Stage */
+  .awards-wall.view-grid .award-specimen .award-label.pos-bottom-center,
+  .awards-wall.view-grid .award-specimen.kind-certificate .award-label.pos-bottom-center,
+  .awards-wall.view-stage .award-specimen .award-label.pos-bottom-center,
+  .awards-wall.view-stage .award-specimen.kind-certificate .award-label.pos-bottom-center {
+    transform: none;
+  }
+
+  .awards-wall.view-grid .award-specimen a.award-label:hover,
+  .awards-wall.view-grid .award-specimen.kind-certificate a.award-label:hover,
+  .awards-wall.view-grid .award-specimen a.award-label.pos-bottom-center:hover,
+  .awards-wall.view-grid .award-specimen.kind-certificate a.award-label.pos-bottom-center:hover,
+  .awards-wall.view-stage .award-specimen a.award-label:hover,
+  .awards-wall.view-stage .award-specimen.kind-certificate a.award-label:hover,
+  .awards-wall.view-stage .award-specimen a.award-label.pos-bottom-center:hover,
+  .awards-wall.view-stage .award-specimen.kind-certificate a.award-label.pos-bottom-center:hover {
+    transform: translate(-2px, -2px);
+  }
+
+  .awards-wall.view-grid .award-specimen a.award-label:active,
+  .awards-wall.view-grid .award-specimen.kind-certificate a.award-label:active,
+  .awards-wall.view-grid .award-specimen a.award-label.pos-bottom-center:active,
+  .awards-wall.view-grid .award-specimen.kind-certificate a.award-label.pos-bottom-center:active,
+  .awards-wall.view-stage .award-specimen a.award-label:active,
+  .awards-wall.view-stage .award-specimen.kind-certificate a.award-label:active,
+  .awards-wall.view-stage .award-specimen a.award-label.pos-bottom-center:active,
+  .awards-wall.view-stage .award-specimen.kind-certificate a.award-label.pos-bottom-center:active {
+    transform: translate(2px, 2px);
+  }
+}
