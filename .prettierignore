@@ -1,0 +1,14 @@
+# Jekyll build artifacts and dependencies
+_site/
+.jekyll-cache/
+.sass-cache/
+vendor/
+node_modules/
+Gemfile.lock
+assets/
+
+# Critical: must stay single-line/newline-free for Kramdown blockquotes
+_includes/marginnote.html
+
+# Standard Prettier does not parse Liquid tags inside HTML templates
+*.html
