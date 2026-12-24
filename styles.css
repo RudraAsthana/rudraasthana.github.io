@@ -2703,3 +2703,42 @@ kbd {
     min-height: 380px;
   }
 }
+
+/* PATCH-AWARDS-GRID-4COL: compact 4-col desktop Awards Grid (leaves slot 4 open with 3 items) */
+@media (min-width: 1025px) {
+  .awards-wall.view-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+.awards-wall.view-grid .award-specimen {
+  padding: 1rem;
+}
+
+@media (min-width: 641px) {
+  .awards-wall.view-grid .award-specimen {
+    min-height: 400px;
+  }
+}
+
+.awards-wall.view-grid .award-specimen .award-stage-col {
+  height: 160px;
+  min-height: 160px;
+  padding: 0.65rem;
+  margin-bottom: 0.9rem;
+}
+
+.awards-wall.view-grid .award-specimen .award-figure img,
+.awards-wall.view-grid .award-specimen.kind-certificate .award-figure img {
+  max-height: 138px;
+}
+
+.awards-wall.view-grid .award-specimen .award-snippet-title {
+  font-size: 0.98rem;
+}
+
+.awards-wall.view-grid .award-specimen .award-snippet-excerpt {
+  font-size: 0.79rem;
+  line-height: 1.48;
+}
