@@ -1,0 +1,36 @@
+---
+layout: default
+title: Typeset
+description: Typeset PDFs, booklets, and XeLaTeX specimens by Rudra Asthana.
+permalink: /typeset/
+---
+
+<section class="page-intro">
+  <h1>Typeset Documents</h1>
+  <p>XeLaTeX publications, handbooks, and print specimens. Full design dossiers live in <a href="{{ '/works/' | relative_url }}">Works</a>.</p>
+</section>
+
+{% assign items = site.categories.typeset %}
+{% if items and items.size > 0 %}
+  {% assign grouped = items | group_by_exp: "post", "post.date | date: '%Y'" | sort: "name" | reverse %}
+  {% for year in grouped %}
+  <section class="archive-year-group">
+    <h2 class="column-kicker">{{ year.name }} ({{ year.items.size }})</h2>
+    <div class="ruled-list">
+      {% for post in year.items %}
+      <a href="{{ post.url | relative_url }}" class="ruled-row archive-row">
+        <span class="ledger-date">{{ post.date | date: "%Y-%m-%d" }}</span>
+        <div class="archive-row-body">
+          <span class="ledger-title">{{ post.title }}</span>
+          {% if post.subtitle %}
+          <p class="ledger-excerpt">{{ post.subtitle }}</p>
+          {% endif %}
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+{% else %}
+  <p class="ledger-empty">No typeset documents published yet.</p>
+{% endif %}

@@ -37,3 +37,19 @@ markdown: kramdown
 kramdown:
   input: GFM
   footnote_backlink: "&#8617;&#xfe0e;"
+description: "Plain-text archive of essays, typeset documents, interface designs, scripts, and reading notes by Rudra Asthana."
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+
+exclude:
+  - scripts
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - .prettierrc.json
+  - .prettierignore
+  - .gitattributes
+  - node_modules
+  - vendor

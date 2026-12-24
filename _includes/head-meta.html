@@ -1,0 +1,14 @@
+{% assign meta_title = page.title | default: site.title | default: "Rudra Asthana" %}
+{% assign meta_desc = page.description | default: page.subtitle | default: page.summary | default: page.note | default: site.description | default: "Personal archive of essays, typeset documents, design work, scripts, and reading notes by Rudra Asthana." | strip_html | strip_newlines | truncate: 160 %}
+{% assign canonical_url = page.url | replace: 'index.html', '' | absolute_url %}
+<meta name="description" content="{{ meta_desc | escape }}" />
+<link rel="canonical" href="{{ canonical_url }}" />
+<meta property="og:site_name" content="{{ site.title | default: 'Rudra Asthana' | escape }}" />
+<meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}" />
+<meta property="og:title" content="{{ meta_title | escape }}" />
+<meta property="og:description" content="{{ meta_desc | escape }}" />
+<meta property="og:url" content="{{ canonical_url }}" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="{{ meta_title | escape }}" />
+<meta name="twitter:description" content="{{ meta_desc | escape }}" />
+{% feed_meta %}

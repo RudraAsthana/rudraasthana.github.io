@@ -17,7 +17,8 @@
         (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
       document.documentElement.setAttribute("data-theme", theme);
     </script>
-  </head>
+    {% include head-meta.html %}
+</head>
   <body>
     <div class="page-shell">
       <header class="site-header">
@@ -47,7 +48,7 @@
         <span class="footer-licenses">
           Code: <a href="https://www.gnu.org/licenses/gpl-3.0" target="_blank" rel="noopener noreferrer">GPLv3</a>
           /
-          Content: <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a>
+          Content: <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> / <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
         </span>
       </footer>
     </div>

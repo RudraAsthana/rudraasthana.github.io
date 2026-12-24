@@ -10,3 +10,8 @@ gem "csv", "~> 3.3"
 # Required for timezone handling and file watching on Windows
 gem "tzinfo-data", platforms: :windows
 gem "wdm", "~> 0.2.0", platforms: :windows
+
+group :jekyll_plugins do
+  gem "jekyll-feed"
+  gem "jekyll-sitemap"
+end

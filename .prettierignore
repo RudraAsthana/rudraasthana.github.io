@@ -12,3 +12,5 @@ _includes/marginnote.html
 
 # Standard Prettier does not parse Liquid tags inside HTML templates
 *.html
+
+scripts/
