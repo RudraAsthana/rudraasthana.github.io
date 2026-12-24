@@ -15,6 +15,9 @@ collections:
   books:
     output: true
     permalink: /reading/:name/
+  awards:
+    output: true
+    permalink: /awards/:name/
 
 defaults:
   - scope:
@@ -32,6 +35,11 @@ defaults:
       type: "books"
     values:
       layout: "book"
+  - scope:
+      path: ""
+      type: "awards"
+    values:
+      layout: "award"
 
 markdown: kramdown
 kramdown:

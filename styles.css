@@ -1512,3 +1512,763 @@ sup a {
     grid-template-columns: 1fr;
   }
 }
+/* ==========================================================================
+   12. AWARDS SPECIMEN WALL (STORY SCROLL, CENTER STAGE & SYSTEMATIC GRID)
+   ========================================================================== */
+:root {
+  --award-label-border: #141413;
+  --award-label-shadow: #141413;
+}
+
+[data-theme="dark"] {
+  --award-label-border: #141413;
+  --award-label-shadow: #e6e5de;
+}
+
+.awards-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.85rem 1.25rem;
+  margin-top: 1rem;
+}
+
+.awards-controls .catalog-filters {
+  margin-top: 0;
+}
+
+.view-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-left: auto;
+}
+
+/* Shared shadowless artifact rules across all three views */
+.award-figure {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+}
+
+.award-figure img,
+.award-hero-media img {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  box-shadow: none;
+  filter: none;
+  transition: transform 0.22s ease;
+}
+
+[data-theme="dark"] .award-stage-col {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 66%);
+}
+
+/* Whisper-thin paper edge for flat certificates, still zero shadow */
+.award-specimen.kind-certificate .award-figure img,
+.award-hero-media.kind-certificate img {
+  border: 1px solid var(--rule-light);
+}
+
+.award-placeholder {
+  width: 240px;
+  height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px dashed var(--rule-light);
+  color: var(--ink-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+
+/* Neo-Brutalist pinned label (ONLY extruded element on each specimen) */
+.award-label {
+  position: absolute;
+  z-index: 3;
+  width: max-content;
+  min-width: 195px;
+  max-width: 255px;
+  padding: 0.62rem 0.85rem;
+  background-color: var(--accent);
+  color: var(--ink-on-accent);
+  border: 1.5px solid var(--award-label-border);
+  box-shadow: 4px 4px 0 0 var(--award-label-shadow);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+  transition:
+    transform 0.14s ease,
+    box-shadow 0.14s ease,
+    background-color 0.14s ease,
+    color 0.14s ease;
+}
+
+/* Figma geometry: overlaps lower-right of pedestal and protrudes cleanly right */
+.award-label.pos-bottom-right {
+  bottom: 8%;
+  left: 62%;
+}
+
+.award-label.pos-bottom-left {
+  bottom: 8%;
+  right: 62%;
+}
+
+.award-label.pos-bottom-center {
+  bottom: -0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.award-label.pos-top-right {
+  top: 8%;
+  left: 62%;
+}
+
+/* Wide flat certificates use a tighter overhang so they never crowd adjacent columns */
+.award-specimen.kind-certificate .award-label.pos-bottom-right,
+.award-specimen.kind-certificate .award-label.pos-top-right {
+  left: auto;
+  right: -2.25rem;
+}
+
+.award-specimen.kind-certificate .award-label.pos-bottom-left {
+  right: auto;
+  left: -2.25rem;
+}
+
+.award-label.tone-white {
+  background-color: var(--surface);
+  color: var(--ink);
+  border-color: var(--border);
+  box-shadow: 4px 4px 0 0 var(--shadow);
+}
+
+a.award-label:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 0 var(--award-label-shadow);
+  background-color: var(--accent-hover);
+  color: var(--ink-on-accent);
+  text-decoration: none;
+}
+
+a.award-label.pos-bottom-center:hover {
+  transform: translate(calc(-50% - 2px), -2px);
+}
+
+a.award-label.tone-white:hover {
+  background-color: var(--accent);
+  color: var(--ink-on-accent);
+  border-color: var(--award-label-border);
+  box-shadow: 6px 6px 0 0 var(--award-label-shadow);
+}
+
+a.award-label:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 0 var(--award-label-shadow);
+}
+
+a.award-label.pos-bottom-center:active {
+  transform: translate(calc(-50% + 2px), 2px);
+}
+
+.award-label-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.85;
+}
+
+.award-label-title {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.award-label-sub {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.award-label-cta {
+  margin-top: 0.22rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  transition: transform 0.14s ease;
+}
+
+a.award-label:hover .award-label-cta {
+  transform: translateX(3px);
+}
+
+.award-label-static {
+  cursor: default;
+}
+
+/* Shared Editorial Story Snippet Column */
+.award-snippet-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.award-snippet-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin-bottom: 0.6rem;
+}
+
+.award-snippet-num {
+  display: inline-block;
+  padding: 0.06rem 0.34rem;
+  background-color: var(--accent);
+  color: var(--ink-on-accent);
+  border: 1px solid var(--border);
+  box-shadow: 2px 2px 0 0 var(--shadow);
+  font-weight: 700;
+}
+
+.award-snippet-title {
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin: 0 0 0.3rem;
+}
+
+.award-snippet-title a {
+  text-decoration: none;
+}
+
+.award-snippet-title a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+}
+
+.award-snippet-issuer {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  margin: 0 0 0.9rem;
+}
+
+.award-snippet-excerpt {
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: var(--ink-muted);
+  margin: 0 0 1rem;
+  max-width: 52ch;
+  text-align: left;
+  hyphens: none;
+}
+
+.award-snippet-action {
+  margin: 0;
+}
+
+.award-read-link {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-decoration-thickness: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   VIEW 1: STORY (Vertical Editorial Scroll, one award band after another)
+   -------------------------------------------------------------------------- */
+.awards-wall.view-story {
+  display: flex;
+  flex-direction: column;
+}
+
+.awards-wall.view-story .award-specimen {
+  display: grid;
+  grid-template-columns: minmax(340px, 1.15fr) minmax(0, 0.85fr);
+  gap: 2.5rem 3.25rem;
+  align-items: center;
+  padding: 2.75rem 0;
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.awards-wall.view-story .award-specimen:first-child {
+  padding-top: 1rem;
+}
+
+.awards-wall.view-story .award-stage-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 310px;
+  padding: 1rem 7.5rem 1.75rem 2.25rem;
+}
+
+.awards-wall.view-story .award-figure img {
+  max-height: 295px;
+}
+
+.awards-wall.view-story .award-specimen.kind-certificate .award-figure img {
+  max-height: 245px;
+}
+
+.awards-wall.view-story .award-specimen:hover .award-figure img {
+  transform: scale(1.02);
+}
+
+/* --------------------------------------------------------------------------
+   VIEW 2: STAGE (Smooth GPU-Sliding Center-Focus Carousel)
+   -------------------------------------------------------------------------- */
+.awards-wall.view-stage {
+  position: relative;
+  overflow: hidden;
+  min-height: 520px;
+  padding: 1.5rem 0 0.75rem;
+  transition: min-height 0.35s ease;
+}
+
+.awards-wall.view-stage .award-specimen {
+  position: absolute;
+  top: 0.75rem;
+  left: 50%;
+  width: min(740px, 94%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0.5rem 1rem;
+  transform-origin: center 175px;
+  will-change: transform, opacity;
+  transition:
+    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awards-wall.view-stage .award-specimen.no-transition {
+  transition: none !important;
+}
+
+.awards-wall.view-stage .award-specimen .award-stage-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 330px;
+  padding: 1rem 6rem 1.75rem 2rem;
+}
+
+.awards-wall.view-stage .award-specimen .award-figure img {
+  max-height: 320px;
+}
+
+.awards-wall.view-stage .award-specimen.kind-certificate .award-figure img {
+  max-height: 260px;
+}
+
+.awards-wall.view-stage .award-specimen .award-label {
+  text-align: left;
+  transition:
+    transform 0.14s ease,
+    box-shadow 0.14s ease,
+    background-color 0.14s ease,
+    color 0.14s ease,
+    opacity 0.32s ease;
+}
+
+.awards-wall.view-stage .award-specimen .award-snippet-col {
+  align-items: center;
+  margin-top: 1.15rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--rule-light);
+  width: 100%;
+  max-width: 60ch;
+  transition:
+    opacity 0.34s ease,
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awards-wall.view-stage .award-specimen .award-snippet-excerpt {
+  text-align: center;
+  max-width: 58ch;
+}
+
+/* Active center spotlight */
+.awards-wall.view-stage .award-specimen.is-active {
+  transform: translate3d(-50%, 0, 0) scale(1);
+  opacity: 1;
+  z-index: 5;
+  pointer-events: auto;
+}
+
+.awards-wall.view-stage .award-specimen.is-active .award-label,
+.awards-wall.view-stage .award-specimen.is-active .award-snippet-col {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Left and right clickable preview trophies */
+.awards-wall.view-stage .award-specimen.is-prev {
+  transform: translate3d(calc(-50% - clamp(260px, 34vw, 470px)), 14px, 0) scale(0.52);
+  opacity: 0.34;
+  z-index: 2;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.awards-wall.view-stage .award-specimen.is-next {
+  transform: translate3d(calc(-50% + clamp(260px, 34vw, 470px)), 14px, 0) scale(0.52);
+  opacity: 0.34;
+  z-index: 2;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.awards-wall.view-stage .award-specimen.is-prev:hover {
+  opacity: 0.72;
+  transform: translate3d(calc(-50% - clamp(260px, 34vw, 470px)), 10px, 0) scale(0.56);
+}
+
+.awards-wall.view-stage .award-specimen.is-next:hover {
+  opacity: 0.72;
+  transform: translate3d(calc(-50% + clamp(260px, 34vw, 470px)), 10px, 0) scale(0.56);
+}
+
+.awards-wall.view-stage .award-specimen.is-prev .award-label,
+.awards-wall.view-stage .award-specimen.is-next .award-label,
+.awards-wall.view-stage .award-specimen.is-off-left .award-label,
+.awards-wall.view-stage .award-specimen.is-off-right .award-label {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.awards-wall.view-stage .award-specimen.is-prev .award-snippet-col,
+.awards-wall.view-stage .award-specimen.is-next .award-snippet-col,
+.awards-wall.view-stage .award-specimen.is-off-left .award-snippet-col,
+.awards-wall.view-stage .award-specimen.is-off-right .award-snippet-col {
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+}
+
+/* Off-screen staging tracks for smooth entry and exit */
+.awards-wall.view-stage .award-specimen.is-off-left {
+  transform: translate3d(calc(-50% - 75vw), 24px, 0) scale(0.42);
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.awards-wall.view-stage .award-specimen.is-off-right {
+  transform: translate3d(calc(-50% + 75vw), 24px, 0) scale(0.42);
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.stage-nav-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--rule-light);
+}
+
+.stage-nav-bar[hidden] {
+  display: none;
+}
+
+.stage-arrow-btn {
+  background-color: var(--surface);
+  color: var(--ink);
+  border: 1.5px solid var(--border);
+  border-radius: 0;
+  padding: 0.42rem 0.95rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 0 var(--shadow);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background-color 0.12s ease,
+    color 0.12s ease;
+}
+
+.stage-arrow-btn:hover:not(:disabled) {
+  background-color: var(--accent);
+  color: var(--ink-on-accent);
+  border-color: var(--award-label-border);
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 0 var(--award-label-shadow);
+}
+
+.stage-arrow-btn:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 0 var(--shadow);
+}
+
+.stage-arrow-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.stage-counter {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  min-width: 4.5rem;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   VIEW 3: GRID (Full-Width 3-Column Systematic Overview, Zero Dead 4th Track)
+   -------------------------------------------------------------------------- */
+.awards-wall.view-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem 2.25rem;
+  align-items: stretch;
+}
+
+.awards-wall.view-grid .award-specimen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 335px;
+  padding: 1.25rem 1rem 3rem;
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.awards-wall.view-grid .award-stage-col {
+  width: 100%;
+  min-height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.awards-wall.view-grid .award-figure {
+  position: static;
+}
+
+.awards-wall.view-grid .award-figure img {
+  max-height: 250px;
+}
+
+.awards-wall.view-grid .award-specimen.kind-certificate .award-figure img {
+  max-height: 225px;
+}
+
+.awards-wall.view-grid .award-label {
+  min-width: 0;
+  max-width: min(255px, calc(100% - 1rem));
+}
+
+.awards-wall.view-grid .award-label.pos-bottom-right,
+.awards-wall.view-grid .award-specimen.kind-certificate .award-label.pos-bottom-right {
+  bottom: 0.9rem;
+  right: 0.65rem;
+  left: auto;
+}
+
+.awards-wall.view-grid .award-label.pos-bottom-left,
+.awards-wall.view-grid .award-specimen.kind-certificate .award-label.pos-bottom-left {
+  bottom: 0.9rem;
+  left: 0.65rem;
+  right: auto;
+}
+
+.awards-wall.view-grid .award-label.pos-top-right,
+.awards-wall.view-grid .award-specimen.kind-certificate .award-label.pos-top-right {
+  top: 0.75rem;
+  right: 0.65rem;
+  left: auto;
+}
+
+.awards-wall.view-grid .award-snippet-col {
+  display: none;
+}
+
+/* Individual award story hero layout */
+.award-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(220px, 0.85fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+.award-hero-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.award-hero-media img {
+  max-height: 290px;
+}
+
+/* Responsive & Reduced Motion */
+@media (max-width: 1024px) {
+  .awards-wall.view-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .awards-wall.view-story .award-specimen {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 2.25rem 0;
+  }
+
+  .awards-wall.view-story .award-stage-col {
+    min-height: 260px;
+    padding: 1rem 5.5rem 1.5rem 1.5rem;
+  }
+
+  .awards-wall.view-stage .award-specimen.is-prev {
+    transform: translate3d(calc(-50% - 95vw), 14px, 0) scale(0.75);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .awards-wall.view-stage .award-specimen.is-next {
+    transform: translate3d(calc(-50% + 95vw), 14px, 0) scale(0.75);
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 820px) {
+  .award-hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .award-hero-media {
+    order: -1;
+    padding: 0.5rem 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .view-switcher {
+    margin-left: 0;
+  }
+
+  .awards-wall.view-story .award-stage-col,
+  .awards-wall.view-stage .award-specimen .award-stage-col {
+    padding: 0.75rem 0.5rem 1.25rem;
+    min-height: auto;
+  }
+
+  .awards-wall.view-story .award-figure,
+  .awards-wall.view-stage .award-specimen .award-figure {
+    flex-direction: column;
+  }
+
+  .award-label,
+  .award-label.pos-bottom-right,
+  .award-label.pos-bottom-left,
+  .award-label.pos-bottom-center,
+  .award-label.pos-top-right,
+  .award-specimen.kind-certificate .award-label.pos-bottom-right,
+  .award-specimen.kind-certificate .award-label.pos-bottom-left,
+  .award-specimen.kind-certificate .award-label.pos-top-right {
+    position: relative;
+    inset: auto;
+    transform: none;
+    margin-top: -1rem;
+    min-width: 0;
+    width: auto;
+    max-width: 92%;
+    align-self: flex-end;
+  }
+
+  a.award-label.pos-bottom-center:hover {
+    transform: translate(-2px, -2px);
+  }
+
+  .awards-wall.view-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .awards-wall.view-grid .award-specimen {
+    min-height: auto;
+    padding: 1rem 0.5rem 1.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .awards-wall.view-stage,
+  .awards-wall.view-stage .award-specimen,
+  .awards-wall.view-stage .award-specimen .award-label,
+  .awards-wall.view-stage .award-specimen .award-snippet-col {
+    transition: none !important;
+  }
+}
+/* PATCH-HIDDEN-FIX: enforce [hidden] across Story, Stage, and Grid views */
+.awards-wall .award-specimen[hidden] {
+  display: none !important;
+}
+
+@media (min-width: 641px) {
+  .awards-wall.view-stage .award-specimen .award-stage-col {
+    padding: 1rem 3.5rem 1.75rem;
+  }
+}
+
+/* PATCH-STAGE-STABLE: lock Stage image frame height on desktop */
+@media (min-width: 641px) {
+  .awards-wall.view-stage .award-specimen .award-stage-col {
+    height: 370px;
+    min-height: 370px;
+    padding: 1rem 3.5rem 1.75rem;
+  }
+}
+
+/* PATCH-DARK-HALO-FIX: remove clipped rectangular radial glow in dark mode */
+[data-theme="dark"] .award-stage-col,
+[data-theme="dark"] .award-media {
+  background: none;
+}

@@ -1,0 +1,66 @@
+---
+layout: default
+---
+
+<article class="tufte-article">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ '/' | relative_url }}">Index</a>
+    <span>/</span>
+    <a href="{{ '/awards/' | relative_url }}">Awards</a>
+    <span>/</span>
+    <span>{{ page.event | default: page.title }}</span>
+  </nav>
+
+  <header class="article-header award-article-header">
+    <div class="award-hero-grid">
+      <div class="award-hero-info">
+        <div class="article-meta">
+          {% if page.date %}<span>{{ page.date | date: "%Y-%m-%d" }}</span>{% endif %}
+          {% if page.category %}<span>{{ page.category }}</span>{% endif %}
+          {% if page.distinction %}<span>{{ page.distinction }}</span>{% endif %}
+        </div>
+        <h1>{{ page.title }}</h1>
+        {% if page.summary %}
+        <p class="article-subtitle">{{ page.summary }}</p>
+        {% endif %}
+
+        <div class="spec-strip">
+          {% if page.event %}
+          <div class="spec-cell">
+            <span class="spec-label">Event</span>
+            <span class="spec-value">{{ page.event }}</span>
+          </div>
+          {% endif %}
+          {% if page.distinction %}
+          <div class="spec-cell">
+            <span class="spec-label">Distinction</span>
+            <span class="spec-value">{{ page.distinction }}</span>
+          </div>
+          {% endif %}
+          {% if page.issuer %}
+          <div class="spec-cell">
+            <span class="spec-label">Issuer</span>
+            <span class="spec-value">{{ page.issuer }}</span>
+          </div>
+          {% endif %}
+          {% if page.date %}
+          <div class="spec-cell">
+            <span class="spec-label">Date</span>
+            <span class="spec-value">{{ page.date | date: "%b %Y" }}</span>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+
+      {% if page.image %}
+      <div class="award-hero-media kind-{{ page.kind | default: 'object' }}">
+        <img src="{{ page.image | relative_url }}" alt="{{ page.title | escape }}" />
+      </div>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="tufte-body">
+    {{ content }}
+  </div>
+</article>

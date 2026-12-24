@@ -28,6 +28,7 @@
         {% assign url_parts = page.url | split: '/' %}{% assign section = url_parts[1] %}
         <a href="{{ '/' | relative_url }}"{% if page.url == '/' or section == 'index.html' %} class="active" aria-current="page"{% endif %}>Index</a>
         <a href="{{ '/works/' | relative_url }}"{% if section == 'works' %} class="active" aria-current="page"{% endif %}>Works</a>
+        <a href="{{ '/awards/' | relative_url }}"{% if section == 'awards' %} class="active" aria-current="page"{% endif %}>Awards</a>
         <a href="{{ '/reading/' | relative_url }}"{% if section == 'reading' %} class="active" aria-current="page"{% endif %}>Reading</a>
         <a href="{{ '/typeset/' | relative_url }}"{% if section == 'typeset' or page.categories contains 'typeset' %} class="active" aria-current="page"{% endif %}>Typeset</a>
         <a href="{{ '/guides/' | relative_url }}"{% if section == 'guides' or section == 'guide' or page.categories contains 'guide' %} class="active" aria-current="page"{% endif %}>Guides</a>
