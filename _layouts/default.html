@@ -18,6 +18,8 @@
       document.documentElement.setAttribute("data-theme", theme);
     </script>
     {% include head-meta.html %}
+    <link type="text/plain" rel="author" href="{{ '/humans.txt' | relative_url }}" />
+    <script src="{{ '/assets/js/polish.js' | relative_url }}" defer></script>
 </head>
   <body>
     <div class="page-shell">
@@ -52,6 +54,7 @@
           /
           Content: <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> / <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
         </span>
+        <span class="footer-colophon">Hand-built in Lucknow / Updated {{ site.time | date: "%b %Y" }} / <a href="{{ '/humans.txt' | relative_url }}">Colophon</a></span>
       </footer>
     </div>
 

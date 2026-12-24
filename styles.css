@@ -2573,3 +2573,133 @@ kbd {
     height: 100%;
   }
 }
+
+/* PATCH-AWARDS-READING-CARDS: Reading-style uniform boxed cards in Awards Grid only */
+.awards-wall.view-grid {
+  gap: 1.5rem;
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+}
+
+.awards-wall.view-grid .award-specimen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  padding: 1.15rem;
+  background-color: var(--surface);
+  border: 1.5px solid var(--border);
+  box-shadow: 4px 4px 0 0 var(--shadow);
+  transition:
+    transform 0.14s ease,
+    box-shadow 0.14s ease,
+    border-color 0.14s ease;
+}
+
+@media (min-width: 641px) {
+  .awards-wall.view-grid .award-specimen {
+    height: 100%;
+    min-height: 410px;
+  }
+}
+
+.awards-wall.view-grid .award-specimen:hover {
+  box-shadow: 6px 6px 0 0 var(--accent);
+  transform: translate(-2px, -2px);
+}
+
+[data-theme="dark"] .awards-wall.view-grid .award-specimen:hover {
+  border-color: var(--accent);
+}
+
+.awards-wall.view-grid .award-specimen .award-stage-col {
+  width: 100%;
+  height: 185px;
+  min-height: 185px;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  background-color: rgba(128, 128, 120, 0.06);
+  border: 1px dashed var(--rule-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.awards-wall.view-grid .award-specimen .award-figure {
+  position: static;
+  width: 100%;
+  height: 100%;
+}
+
+.awards-wall.view-grid .award-specimen .award-figure img,
+.awards-wall.view-grid .award-specimen.kind-certificate .award-figure img {
+  max-height: 155px;
+  max-width: 100%;
+  box-shadow: none;
+  filter: none;
+}
+
+.awards-wall.view-grid .award-specimen .award-label {
+  display: none;
+}
+
+.awards-wall.view-grid .award-specimen .award-snippet-col {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.awards-wall.view-grid .award-specimen .award-snippet-meta {
+  margin-bottom: 0.5rem;
+}
+
+.awards-wall.view-grid .award-specimen .award-snippet-title {
+  font-size: 1.05rem;
+  line-height: 1.25;
+  margin: 0 0 0.2rem;
+}
+
+.awards-wall.view-grid .award-specimen .award-snippet-issuer {
+  font-size: 0.68rem;
+  margin: 0 0 0.65rem;
+}
+
+.awards-wall.view-grid .award-specimen .award-snippet-excerpt {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  margin: 0 0 0.9rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.awards-wall.view-grid .award-specimen .award-snippet-action {
+  margin-top: auto;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--rule-light);
+}
+
+.awards-wall.view-grid .award-specimen .award-read-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* PATCH-WORKS-UNIFORM-CARDS: uniform height on /works/ only (homepage untouched) */
+@media (min-width: 641px) {
+  #works-catalog {
+    grid-auto-rows: 1fr;
+    align-items: stretch;
+  }
+  #works-catalog > * {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 380px;
+  }
+}

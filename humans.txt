@@ -1,0 +1,10 @@
+/* AUTHOR */
+Name: Rudra Asthana
+Location: Lucknow, Uttar Pradesh, India
+Site: https://rudraasthana.github.io
+
+/* SITE */
+Built with: Jekyll 4.4, Plain HTML/CSS, Vanilla JS
+Typography: Inter, JetBrains Mono, TeX Gyre Bonum Math (self-hosted)
+Trackers: Zero
+Design: Swiss Editorial Neo-Brutalist

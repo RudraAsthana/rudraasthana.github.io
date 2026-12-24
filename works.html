@@ -19,7 +19,7 @@ permalink: /works/
   {% endif %}
 </header>
 
-<div class="card-grid card-numbered">
+<div id="works-catalog" class="card-grid card-numbered">
   {% assign sorted_works = site.works | sort: "date" | reverse %}
   {% for work in sorted_works %}
   <article class="card" data-category="{{ work.category | slugify }}">

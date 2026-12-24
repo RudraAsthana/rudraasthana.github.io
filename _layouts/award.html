@@ -15,9 +15,12 @@ layout: default
     <div class="award-hero-grid">
       <div class="award-hero-info">
         <div class="article-meta">
-          {% if page.date %}<span>{{ page.date | date: "%Y-%m-%d" }}</span>{% endif %}
-          {% if page.category %}<span>{{ page.category }}</span>{% endif %}
-          {% if page.distinction %}<span>{{ page.distinction }}</span>{% endif %}
+          {% assign words = content | strip_html | number_of_words %}
+{% if words > 40 %}
+  {% assign mins = words | plus: 219 | divided_by: 220 %}
+  <span>{{ words }} words</span>
+  <span>{{ mins }} min read</span>
+{% endif %}
         </div>
         <h1>{{ page.title }}</h1>
         {% if page.summary %}

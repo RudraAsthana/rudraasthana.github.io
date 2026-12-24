@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /awards/dossier/
+
+Sitemap: https://rudraasthana.github.io/sitemap.xml
